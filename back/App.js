@@ -85,7 +85,9 @@ async function seedDefaultMovies() {
 
 // ─── START SERVER ─────────────────────────────────────────────────────────────
 app.listen(PORT, () => {
+  console.log ("server running to port ----------", PORT)
   console.log(`\n🎬 CineVault Backend running on http://localhost:${PORT}`);
   console.log(`📡 API Base: http://localhost:${PORT}/api`);
   console.log(`💾 MongoDB URI: ${MONGODB_URI}\n`);
 });
+convext 
