@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "../conn/db.js";
 
 const movieSchema = new mongoose.Schema({
   title: { type: String, required: true, trim: true },
@@ -35,4 +35,5 @@ movieSchema.virtual('ratingPercent').get(function () {
 movieSchema.set('toJSON', { virtuals: true });
 movieSchema.set('toObject', { virtuals: true });
 
-module.exports = mongoose.model('Movie', movieSchema);
+let moviemodel=mongoose.model('Movie', movieSchema);
+export default moviemodel

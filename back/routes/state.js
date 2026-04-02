@@ -1,7 +1,7 @@
-const express = require('express');
-const router = express.Router();
-const Movie = require('../models/Movie');
-const Rating = require('../models/Rating');
+import express from 'express'
+import Movie  from '../modals/Movie.js'
+import Rating from '../modals/Rating.js'
+let router = express.Router();
 
 // ─── DASHBOARD STATS ──────────────────────────────────────────────────────────
 router.get('/', async (req, res) => {
@@ -46,4 +46,4 @@ router.get('/', async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

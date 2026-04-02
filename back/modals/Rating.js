@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "../conn/db.js";
 
 const ratingSchema = new mongoose.Schema({
   movieId: { type: mongoose.Schema.Types.ObjectId, ref: 'Movie', required: true },
@@ -11,4 +11,5 @@ const ratingSchema = new mongoose.Schema({
 // One rating per user per movie
 ratingSchema.index({ movieId: 1, userId: 1 }, { unique: true });
 
-module.exports = mongoose.model('Rating', ratingSchema);
+let ratingmoel = mongoose.model('Rating', ratingSchema);
+export default ratingmoel

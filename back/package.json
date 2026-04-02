@@ -1,5 +1,5 @@
 {
-  "types": "module",
+  "type": "module",
   "name": "back",
   "version": "1.0.0",
   "description": "",

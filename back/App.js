@@ -1,11 +1,17 @@
-require('dotenv').config();
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
-const path = require('path');
-
+import express from 'express'
+import dotenv from 'dotenv';
+import mongoose from 'mongoose'
+import cors from 'cors'
+import path from 'path'
+import { fileURLToPath } from 'url'
+import { PORT } from './conn/conn.js';
+import moviesRoute from './routes/movies.js'
+import statsRoute from './routes/state.js'
+import { MONGODB_URI } from './conn/conn.js';
+import Movie from './modals/Movie.js';
+dotenv.config();
 const app = express();
-const PORT = process.env.PORT || 5000;
+// let PORT = process.env.PORT || 5000;
 
 // ─── MIDDLEWARE ───────────────────────────────────────────────────────────────
 app.use(cors({
@@ -16,10 +22,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Serve uploaded images
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+// app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
+// ✅ now this will work
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // ─── MONGODB CONNECTION ───────────────────────────────────────────────────────
-mongoose.connect(process.env.MONGODB_URI)
+mongoose.connect(MONGODB_URI)
   .then(async () => {
     console.log('✅ MongoDB Connected:', mongoose.connection.host);
     await seedDefaultMovies(); // Seed sample data on first run
@@ -30,8 +40,10 @@ mongoose.connect(process.env.MONGODB_URI)
   });
 
 // ─── ROUTES ───────────────────────────────────────────────────────────────────
-app.use('/api/movies', require('./routes/movies.js'));
-app.use('/api/stats', require('./routes/state'));
+
+
+app.use('/api/movies', moviesRoute)
+app.use('/api/stats', statsRoute)
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -50,7 +62,6 @@ app.use((req, res) => {
 
 // ─── SEED MOVIES ──────────────────────────────────────────────────────────────
 async function seedDefaultMovies() {
-  const Movie = require('./models/movie');
   const count = await Movie.countDocuments();
   if (count > 0) return; // Already seeded
 
@@ -76,5 +87,5 @@ async function seedDefaultMovies() {
 app.listen(PORT, () => {
   console.log(`\n🎬 CineVault Backend running on http://localhost:${PORT}`);
   console.log(`📡 API Base: http://localhost:${PORT}/api`);
-  console.log(`💾 MongoDB URI: ${process.env.MONGODB_URI}\n`);
+  console.log(`💾 MongoDB URI: ${MONGODB_URI}\n`);
 });

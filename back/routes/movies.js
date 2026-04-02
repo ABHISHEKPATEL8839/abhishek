@@ -1,9 +1,7 @@
-const express = require('express');
-const router = express.Router();
-const Movie = require('../models/Movie');
-const Rating = require('../models/Rating');
-
-// ─── GET ALL MOVIES ───────────────────────────────────────────────────────────
+import express from 'express'
+import Movie from '../modals/Movie.js'
+import Rating from '../modals/Rating.js'
+let router = express.Router();
 router.get('/', async (req, res) => {
   try {
     const { genre, trending, featured, search, sort } = req.query;
@@ -144,4 +142,4 @@ router.get('/', async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { api } from './api.js'
-
+import api from '../ApI'
 const GENRES = ['Action','Animation','Biography','Comedy','Crime','Documentary','Drama','Fantasy','Horror','Romance','Sci-Fi','Thriller','War Drama','Adventure']
 
 // ── STYLES ──────────────────────────────────────────────────────────────────
